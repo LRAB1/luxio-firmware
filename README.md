@@ -34,7 +34,7 @@ Matter uses Wi-Fi/IP; Luxio exclusively owns Bluetooth for discovery, setup and 
 
 ## Matter memory policy
 
-All public target binaries include Matter. The source-built ESP32/C5/C6 profiles allow Matter without PSRAM; all profiles wait for Wi-Fi and respect the persistent Enable Matter setting. The precompiled S3/C3 profiles retain the build-28 memory gate described below.
+Default builds include Matter on every target except ESP32-C3. The C3 Super Mini has no PSRAM, so the existing memory gate prevents Matter from starting there; compiling it out reclaims otherwise-wasted static RAM for Wi-Fi and BLE. Set `LUXIO_MATTER=1` to override this for a custom C3 build. The source-built ESP32/C5/C6 profiles allow Matter without PSRAM; all profiles wait for Wi-Fi and respect the persistent Enable Matter setting. The precompiled S3/C3 profiles retain the build-28 memory gate described below.
 
 On those precompiled profiles, startup enables Matter only when usable
 PSRAM is detected with at least 2 MiB total and 1 MiB free after the LED frames are

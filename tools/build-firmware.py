@@ -28,7 +28,7 @@ for target in matrix:
     chip = target['chip']
     if args.chip not in ['all', target['id']]:
         continue
-    matter = os.environ.get('LUXIO_MATTER', '1')
+    matter = os.environ.get('LUXIO_MATTER', '0' if chip == 'esp32c3' else '1')
     assert matter in ['0', '1'], 'Invalid LUXIO_MATTER'
     directory = root / os.environ.get('LUXIO_BUILD_ROOT', 'build') / target['id']
     directory.mkdir(parents=True, exist_ok=True)
